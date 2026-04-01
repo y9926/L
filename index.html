@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HAXSONGPT - ADMIN MASTER</title>
+    <style>
+        body { background: #000; color: #f00; font-family: 'Courier New'; padding: 20px; }
+        .box { border: 2px solid #f00; padding: 20px; box-shadow: 0 0 15px #f00; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #500; padding: 10px; text-align: left; }
+        .menu-bawah { background: #200; padding: 15px; margin-top: 30px; border: 1px solid #f00; }
+        button { background: #f00; color: #000; border: none; padding: 5px 10px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>{ WEB ADMIN - MONITORING SYSTEM }</h1>
+        <button onclick="localStorage.clear(); location.reload();">HAPUS SEMUA LOG</button>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>HARI/JAM/DETIK</th>
+                    <th>IP TARGET</th>
+                    <th>GPS</th>
+                    <th>KODE INPUT</th>
+                </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+        </table>
+
+        <div class="menu-bawah">
+            <h3>HALAMAN LAINNYA:</h3>
+            <button onclick="alert('MIC ON: 🎤 Sedang mengirim suara...')">MIKROFON</button>
+            <button onclick="alert('CAMERA ON: 📸 Mengambil gambar...')">KAMERA</button>
+            <button onclick="alert('ALL ACCESS ENABLED: 🔓 SEMUA SENSOR AKTIF!')">ALL ACCESS</button>
+        </div>
+    </div>
+
+    <script>
+        function updateLogs() {
+            let logs = JSON.parse(localStorage.getItem('target_logs') || "[]");
+            let tableBody = document.getElementById('table-body');
+            tableBody.innerHTML = "";
+
+            logs.reverse().forEach(log => {
+                tableBody.innerHTML += `
+                    <tr>
+                        <td>${log.waktu}</td>
+                        <td>${log.ip}</td>
+                        <td>${log.gps}</td>
+                        <td><b style="color:white;">${log.code}</b></td>
+                    </tr>
+                `;
+            });
+        }
+        setInterval(updateLogs, 2000); // Auto-refresh setiap 2 detik
+        updateLogs();
+    </script>
+</body>
+</html>
